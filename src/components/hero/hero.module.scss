@@ -1,0 +1,429 @@
+/* ========================================
+   01. Hero layout
+======================================== */
+
+.hero {
+  position: relative;
+  background-color: #f7f2e8;
+
+  background-image:
+    radial-gradient(ellipse at 78% 25%,
+      rgba(250, 219, 110, 0.35),
+      transparent 45%),
+    radial-gradient(ellipse at 10% 75%,
+      rgba(239, 153, 197, 0.35),
+      transparent 55%),
+    radial-gradient(ellipse at 100% 100%,
+      rgba(255, 183, 213, 0.3),
+      transparent 40%);
+
+  background-repeat: no-repeat;
+  height: 100svh;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  text-align: center;
+
+  h1 {
+    color: var(--hero-blue);
+    font-size: 3rem;
+  }
+
+  &Frame {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    overflow: visible;
+  }
+
+  &Topline {
+    position: absolute;
+    z-index: 4;
+
+    top: clamp(18px, 2vw, 30px);
+    left: clamp(20px, 2.4vw, 38px);
+    right: clamp(20px, 2.4vw, 38px);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: var(--border-color);
+  }
+
+  &About {
+    position: absolute;
+
+    bottom: clamp(20px, 2.4vw, 38px);
+    left: clamp(20px, 2.4vw, 38px);
+
+    max-width: 245px;
+
+    font-size: 10px;
+    color: var(--border-color);
+
+    span {
+      display: block;
+      margin-bottom: 5px;
+
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  }
+
+  &Contact {
+    position: absolute;
+
+    bottom: clamp(20px, 2.4vw, 38px);
+    right: clamp(20px, 2.4vw, 38px);
+
+    font-size: 10px;
+    text-align: right;
+    text-decoration: none;
+
+    color: var(--border-color);
+
+    span {
+      display: block;
+      margin-bottom: 5px;
+
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  }
+}
+
+/* ========================================
+   02. Elastic title
+======================================== */
+
+.elasticTitle {
+  position: absolute;
+
+  top: 50%;
+  right: clamp(22px, 5.6vw, 92px);
+  left: clamp(22px, 5.6vw, 92px);
+
+  height: clamp(180px, 31vw, 345px);
+
+  transform: translateY(-42%);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.elasticOutline {
+  fill: transparent;
+  stroke: var(--hero-blue);
+  stroke-width: 1.2px;
+  paint-order: stroke;
+}
+
+/* ========================================
+   03. Wordmark
+======================================== */
+
+.wordmark {
+  --letter-width: min(78px, calc((100% - 32px) / 9));
+  --extension: max(0px, calc(100vw - 1000px));
+  --letter-gap: 9px;
+
+  position: absolute;
+
+  top: 50%;
+  left: clamp(22px, 5.6vw, 150px);
+  right: clamp(22px, 5.6vw, 150px);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--letter-gap);
+
+  width: auto;
+  height: auto;
+  min-width: 0;
+
+  transform: translateY(-50%);
+
+  color: var(--hero-blue);
+
+  container-type: inline-size;
+}
+
+/* ========================================
+   04. Wordmark rows
+======================================== */
+
+.row {
+  display: flex;
+  align-items: stretch;
+
+  gap: var(--letter-gap);
+
+  width: 100%;
+  min-width: 0;
+
+  filter: drop-shadow(7px 4px #eba0d6);
+
+  &:nth-child(2) {
+    filter: drop-shadow(7px 4px 0 #ff8ee1);
+  }
+}
+
+/* ========================================
+   05. Individual letters
+======================================== */
+
+.letter {
+  width: var(--letter-width);
+  height: var(--letter-height);
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    path {
+      fill: var(--color-main)
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Space between FRONT and END */
+
+.wordStart {
+  margin-left: 20px;
+}
+
+/* ========================================
+   06. Stretching lines
+======================================== */
+
+.stretch {
+  position: relative;
+
+  display: none;
+
+  flex: 0 1 var(--extension);
+
+  min-width: 0;
+  margin-left: calc(-1 * var(--letter-gap));
+
+  overflow: hidden;
+
+  svg {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    fill: rgb(238, 101, 163);
+  }
+}
+
+/* Desktop stretching */
+
+@media (width > 1000px) {
+  .stretch {
+    display: block;
+  }
+}
+
+/* ========================================
+   07. Tablet
+======================================== */
+
+@media (max-width: 700px) {
+  .wordmark {
+    --letter-gap: 2px;
+    --letter-width: min(58px, calc((100% - 16px) / 9));
+
+    left: 16px;
+    right: 16px;
+  }
+
+  .wordStart {
+    margin-left: 12px;
+  }
+}
+
+/* ========================================
+   08. Mobile hero
+======================================== */
+
+@media (max-width: 600px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 12px;
+  }
+
+  .heroFrame {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: calc(100svh - 24px);
+
+    padding: 16px;
+  }
+
+  /* Topline */
+
+  .heroTopline {
+    position: relative;
+    inset: auto;
+
+    margin-bottom: 12px;
+
+    font-size: 9px;
+    text-align: left;
+  }
+
+  /* Navigation */
+
+  .heroFrame :global(.illustrated-menu) {
+    flex-shrink: 0;
+
+    width: 100%;
+    padding: 0;
+
+    gap: 16px;
+  }
+
+  /* Bottom-aligned wordmark */
+
+  .wordmark {
+    --letter-gap: 2px;
+
+    position: relative;
+    inset: auto;
+
+    transform: none;
+
+    width: 100%;
+    min-width: 0;
+
+    flex-shrink: 0;
+
+    margin-top: auto;
+    padding-top: 24px;
+    margin-bottom: 48px;
+  }
+
+  /* Responsive letter grid */
+
+  .row {
+    --letter-width: calc((100cqw - 8 * var(--letter-gap)) / 9);
+
+    display: grid;
+
+    grid-template-columns: repeat(9,
+        minmax(0, 1fr));
+
+    gap: var(--letter-gap);
+
+  }
+
+  .letter {
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 58 / 100;
+
+    min-width: 0;
+
+    svg {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  /* Leave a space between FRONT and END */
+
+  .wordStart {
+    grid-column-start: 7;
+    margin-left: 0;
+  }
+
+  .stretch {
+    display: none;
+  }
+
+  /* Bottom information */
+
+  .heroAbout {
+    position: absolute;
+
+    bottom: 16px;
+    left: 16px;
+
+    max-width: 42%;
+
+    font-size: 8px;
+    text-align: left;
+
+    span {
+      margin-bottom: 0;
+    }
+  }
+
+  .heroContact {
+    position: absolute;
+
+    bottom: 16px;
+    right: 16px;
+
+    max-width: 48%;
+
+    font-size: 8px;
+
+    overflow-wrap: anywhere;
+
+    span {
+      margin-bottom: 3px;
+    }
+  }
+}
