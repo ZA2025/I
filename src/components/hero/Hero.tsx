@@ -70,10 +70,30 @@ export const Hero = () => {
                         </div>
                     ))}
                 </div>
+                <a
+                    href="#about"
+                    className={styles.scrollIndicator}
+                    >
+                    <span>Scroll to explore</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                    >
+                        <path
+                        d="M12 3V20M5 13L12 20L19 13"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        />
+                    </svg>
+                    </a>
                 <div className={styles.heroAbout}>
                     <span>Independent creative developer</span>
                 </div>
-                <a className={styles.heroContact} id="contact" href="mailto:hello@frontend.com"><span>Start a project</span><strong> ↗</strong></a>
+                <a className={styles.heroContact} href="mailto:hello@frontend.com"><span>Start a project</span><strong> ↗</strong></a>
             </div>
         </div>
     )

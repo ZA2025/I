@@ -48,7 +48,7 @@ function MenuIcon({ kind }: { kind: MenuIconKind }) {
   if (kind === "barcode") {
     return (
       <Image
-          src="/images/barcode.avif"
+          src="/images/barcode.png"
           width={100}
           height={100}
           alt="barcode"

@@ -3,7 +3,7 @@ import styles from "./about.module.scss"
 
 export const About = () => {
   return (
-    <div id='about' className={styles.about}>
+    <section id='about' className={styles.about}>
       <div className={styles.aboutFrame}>
        
         <h2 className={styles.aboutTitle}>A / About</h2>
@@ -46,7 +46,7 @@ export const About = () => {
           <span className="font-serif italic text-[#fe0105]">A curious heart.</span></h3>
           <p className="mt-7 text-base leading-7">I’m an independent creative developer turning thoughtful design into websites with personality. I like clean code, big type, and the tiny details that make you stop scrolling.</p>
           
-          <a className="mt-7 inline-flex min-h-11 items-center gap-10 border-b border-black font-medium" id="contact" href="mailto:hello@frontend.com"><span>A good project starts with a hello </span><strong> ↗</strong></a>
+          <a className="mt-7 inline-flex min-h-11 items-center gap-10 border-b border-black font-medium" href="mailto:hello@frontend.com"><span>A good project starts with a hello </span><strong> ↗</strong></a>
           
         </div>
 
@@ -55,6 +55,6 @@ export const About = () => {
         </div> */}
       </div>
 
-    </div>
+    </section>
   )
 }

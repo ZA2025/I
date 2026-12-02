@@ -2,12 +2,12 @@ import React from 'react'
 
 export const Contact = () => {
     return (
-        <div id="contact" className='contact bg-[#ffc0d8]'>
+        <section  id="contact" className='contact bg-[#ffc0d8]'>
             <div className='frame'>
                 <h2 className='title'>E / Contact</h2>
 
-                <section
-                    id="contact"
+                <div
+                    
                     className="relative mx-auto flex w-full max-w-315 flex-col px-5 py-5 xl:px-2.5 xl:py-10 text-left text-[#fe0105]"
                 >
                      
@@ -51,9 +51,9 @@ export const Contact = () => {
                         </a>
 
                     </div>
-                </section>
+                </div>
 
             </div>
-        </div>
+        </section>
     )
 }
