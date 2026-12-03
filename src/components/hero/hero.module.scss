@@ -517,3 +517,73 @@
     animation: none;
   }
 }
+
+/* ========================================
+   Mobile landscape hero
+======================================== */
+
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .hero {
+      width: 100%;
+      height: auto;
+      min-height: 100svh;
+      max-height: none;
+
+      padding: 12px;
+      box-sizing: border-box;
+  }
+
+  .heroFrame {
+      position: relative;
+
+      width: 100%;
+      height: auto;
+      min-height: calc(100svh - 24px);
+      max-height: none;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 16px;
+      padding: 16px;
+
+      box-sizing: border-box;
+  }
+
+  .wordmark {
+      position: relative;
+      inset: auto;
+
+      width: min(75%, 140svh);
+      max-width: 100%;
+      height: auto;
+
+      margin: 0 auto;
+      transform: none;
+      flex-shrink: 0;
+
+      svg {
+          display: block;
+          width: 100%;
+          height: auto;
+      }
+  }
+
+  .scrollIndicator {
+      position: relative;
+      inset: auto;
+
+      transform: none;
+      margin: 0 auto;
+
+      font-size: 9px;
+
+      svg {
+          width: 18px;
+          height: 18px;
+      }
+  }
+}

@@ -130,7 +130,7 @@
     max-width: fit-content;
     padding: 20px;
 
-    font-size: 1.5rem;
+    font-size: 1rem;
     font-style: italic;
     text-align: left;
   }
@@ -796,4 +796,63 @@
     transition: none;
   }
 }
+/* ========================================
+   Mobile landscape navigation
+======================================== */
 
+@media (orientation: landscape) and (max-height: 600px) {
+  .hero,
+    #about {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        max-height: none;
+        flex-shrink: 0;
+        box-sizing: border-box;
+    }
+
+  .illustrated-menu {
+    position: relative;
+    inset: auto;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+
+    width: 100%;
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .illustrated-menu .menu-object {
+    position: relative;
+    inset: auto;
+
+    width: 80px;
+    height: auto;
+    min-height: 44px;
+
+    padding: 5px;
+    rotate: none;
+    border: none;
+  }
+
+  .illustrated-menu .menu-object svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .illustrated-menu .menu-label {
+    font-size: 10px;
+  }
+
+  .illustrated-menu .menu-lamp::before {
+    display: none;
+  }
+
+  .lamp-status {
+    font-size: 8px;
+  }
+}

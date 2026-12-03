@@ -6,7 +6,7 @@ export const About = () => {
     <section id='about' className={styles.about}>
       <div className={styles.aboutFrame}>
        
-        <h2 className={styles.aboutTitle}>{"{ A }"} About</h2>
+        <h2 className="title">{"{ A }"} About</h2>
         <div className={styles.aboutCol}>
            
           <div className={styles.aboutProfileImage}>
