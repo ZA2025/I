@@ -245,7 +245,7 @@ export default function Nav() {
           : "Switch on the colours"
       }
     >
-      <span className="menu-label">D / LAMP</span>
+      <span className="menu-label">LAMP</span>
 
       <MenuIcon kind="lamp" />
 
@@ -268,8 +268,7 @@ export default function Nav() {
             key={item.label}
           >
             <span className="menu-label">
-              {String.fromCharCode(65 + index)} /{" "}
-              {item.label.toUpperCase()}
+              {`{${String.fromCharCode(65 + index)}} ${item.label.toUpperCase()}`}
             </span>
 
             <MenuIcon kind={item.icon} />

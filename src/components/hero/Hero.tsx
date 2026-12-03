@@ -91,7 +91,7 @@ export const Hero = () => {
                     </svg>
                     </a>
                 <div className={styles.heroAbout}>
-                    <span>Independent creative developer</span>
+                    <span>Creative developer</span>
                 </div>
                 <a className={styles.heroContact} href="mailto:hanona2037@gmail.com"><span>Start a project</span><strong> ↗</strong></a>
             </div>

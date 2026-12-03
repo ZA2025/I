@@ -69,7 +69,7 @@ export default function Archive() {
     <div className="work">
       <div className="frame">
         <p className="title">
-          C / Archive
+        {"{ C }"}  Archive
         </p>
 
         <section

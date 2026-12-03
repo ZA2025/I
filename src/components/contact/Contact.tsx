@@ -4,7 +4,7 @@ export const Contact = () => {
     return (
         <section  id="contact" className='contact bg-[#ffc0d8]'>
             <div className='frame'>
-                <h2 className='title'>E / Contact</h2>
+                <h2 className='title'>{"{ E }"}  Contact</h2>
 
                 <div
                     
