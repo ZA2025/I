@@ -279,7 +279,7 @@ export default function Nav() {
 
         {lampButton()}
         
-        <LikeButton />
+        <LikeButton isFloating={mounted && isFloating} />
       </nav>
 
       {mounted &&

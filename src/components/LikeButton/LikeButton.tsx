@@ -2,9 +2,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./LikeButton.module.scss";
 
-export default function LikeButton() {
+type LikeButtonProps = {
+  isFloating?: boolean;
+};
+
+export default function LikeButton({
+  isFloating = false,
+}: LikeButtonProps) {
   const [count, setCount] = useState(0);
   const [liked, setLiked] = useState(false);
   const [ready, setReady] = useState(false);
@@ -67,20 +74,31 @@ export default function LikeButton() {
     }
   }
 
-  return (
+  const heartButton = (floating = false) => (
     <button
       type="button"
       className={[
         "menu-object",
         styles.likeButton,
         liked ? styles.liked : "",
-      ].join(" ")}
+        floating ? styles.floating : "",
+        !floating && isFloating ? styles.hidden : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       onClick={toggleLike}
       disabled={loading || !ready}
       aria-pressed={liked}
       aria-label="Like this website"
+      aria-hidden={!floating && isFloating ? true : undefined}
+      tabIndex={!floating && isFloating ? -1 : undefined}
+      title={
+        error ||
+        (liked
+          ? "Remove your love"
+          : "Like what you see? Leave a little love.")
+      }
     >
-        
       <span className="menu-label">
         LOVE
       </span>
@@ -109,16 +127,30 @@ export default function LikeButton() {
         {count === 1 ? "LOVE" : "LOVES"}
       </span>
 
-      <span
-        className={styles.message}
-        aria-live="polite"
+      {!floating && (
+        <span
+          className={styles.message}
+          aria-live="polite"
         >
-        {error || (
-            liked
-            ? "Thank you for the love! ♡"
-            : "Like what you see? Leave a little love."
-        )}
+          {error ||
+            (liked
+              ? "Thank you for the love! ♡"
+              : "Like what you see? Leave a little love.")}
         </span>
+      )}
     </button>
+  );
+
+  return (
+    <>
+      {heartButton()}
+
+      {isFloating &&
+        typeof document !== "undefined" &&
+        createPortal(
+          heartButton(true),
+          document.body
+        )}
+    </>
   );
 }

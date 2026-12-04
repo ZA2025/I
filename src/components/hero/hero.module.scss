@@ -1,3 +1,4 @@
+
 /* ========================================
    01. Hero layout
 ======================================== */
@@ -7,19 +8,26 @@
   background-color: #f7f2e8;
 
   background-image:
-    radial-gradient(ellipse at 78% 25%,
+    radial-gradient(
+      ellipse at 78% 25%,
       rgba(250, 219, 110, 0.35),
-      transparent 45%),
-    radial-gradient(ellipse at 10% 75%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 10% 75%,
       rgba(239, 153, 197, 0.35),
-      transparent 55%),
-    radial-gradient(ellipse at 100% 100%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
       rgba(255, 183, 213, 0.3),
-      transparent 40%);
+      transparent 40%
+    );
 
   background-repeat: no-repeat;
+
   height: 100svh;
-  min-height: 100vh;
+  min-height: 100svh;
 
   display: flex;
   align-items: center;
@@ -27,6 +35,7 @@
 
   padding: 20px;
   text-align: center;
+  box-sizing: border-box;
 
   h1 {
     color: var(--hero-blue);
@@ -44,6 +53,7 @@
     border-radius: 12px;
 
     overflow: visible;
+    box-sizing: border-box;
   }
 
   &Topline {
@@ -204,7 +214,7 @@
     height: 100%;
 
     path {
-      fill: var(--color-main)
+      fill: var(--color-main);
     }
   }
 
@@ -214,8 +224,6 @@
     height: 100%;
   }
 }
-
-/* Space between FRONT and END */
 
 .wordStart {
   margin-left: 20px;
@@ -250,8 +258,6 @@
   }
 }
 
-/* Desktop stretching */
-
 @media (width > 1000px) {
   .stretch {
     display: block;
@@ -259,7 +265,51 @@
 }
 
 /* ========================================
-   07. Tablet
+   07. Scroll indicator
+======================================== */
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  color: black;
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  z-index: 5;
+
+  svg {
+    width: 22px;
+    height: 22px;
+
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ========================================
+   08. Tablet
 ======================================== */
 
 @media (max-width: 700px) {
@@ -277,19 +327,23 @@
 }
 
 /* ========================================
-   08. Mobile hero
+   09. Shared compact hero layout
+   Mobile portrait and short landscape
 ======================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 600px),
+  (orientation: landscape) and (max-height: 600px) {
+
   .hero {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
 
+    width: 100%;
     height: auto;
-    min-height: 100vh;
     min-height: 100svh;
+    max-height: none;
 
     padding: 12px;
   }
@@ -297,6 +351,7 @@
   .heroFrame {
     display: flex;
     flex-direction: column;
+    align-items: center;
 
     flex: 1;
 
@@ -304,8 +359,12 @@
     height: auto;
     min-width: 0;
     min-height: calc(100svh - 24px);
+    max-height: none;
 
     padding: 16px;
+    padding-bottom: 58px;
+
+    gap: 20px;
   }
 
   /* Topline */
@@ -314,24 +373,118 @@
     position: relative;
     inset: auto;
 
-    margin-bottom: 12px;
+    width: 100%;
+
+    margin: 0;
 
     font-size: 9px;
     text-align: left;
   }
 
-  /* Navigation */
+  /* Illustrated navigation */
 
   .heroFrame :global(.illustrated-menu) {
+    position: relative;
+    inset: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+    justify-items: center;
+
     flex-shrink: 0;
 
     width: 100%;
-    padding: 0;
+    height: auto;
 
-    gap: 16px;
+    padding: 12px 0;
+    margin: 0;
+
+    gap: 20px 12px;
+
+    box-sizing: border-box;
   }
 
-  /* Bottom-aligned wordmark */
+  .heroFrame :global(.illustrated-menu .menu-object) {
+    position: relative;
+    inset: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 130px;
+    height: auto;
+    min-height: 95px;
+
+    margin: 0;
+    padding: 6px;
+
+    gap: 8px;
+
+    transform: none;
+    rotate: none;
+
+    box-sizing: border-box;
+  }
+  /* Matching lamp and love circles */
+
+.heroFrame :global(.illustrated-menu .menu-lamp),
+.heroFrame :global(.illustrated-menu button[aria-label="Like this website"]) {
+  width: 130px;
+  height: 130px;
+  min-width: 130px;
+  min-height: 130px;
+  max-width: 130px;
+  max-height: 130px;
+
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 32px;
+  padding: 10px;
+
+  box-sizing: border-box;
+}
+
+  .heroFrame :global(.illustrated-menu .menu-label) {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-object svg) {
+    display: block;
+
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-object img) {
+    display: block;
+
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-lamp)::before {
+    display: none;
+    content: none;
+  }
+
+  /* Responsive wordmark */
 
   .wordmark {
     --letter-gap: 2px;
@@ -343,26 +496,26 @@
 
     width: 100%;
     min-width: 0;
+    height: auto;
 
     flex-shrink: 0;
 
-    margin-top: auto;
-    padding-top: 24px;
-    margin-bottom: 48px;
+    margin: auto 0 0;
+    padding-top: 16px;
   }
 
-  /* Responsive letter grid */
-
   .row {
-    --letter-width: calc((100cqw - 8 * var(--letter-gap)) / 9);
-
     display: grid;
 
-    grid-template-columns: repeat(9,
-        minmax(0, 1fr));
+    grid-template-columns: repeat(9, minmax(0, 1fr));
 
     gap: var(--letter-gap);
 
+    filter: drop-shadow(4px 3px #eba0d6);
+
+    &:nth-child(2) {
+      filter: drop-shadow(4px 3px #ff8ee1);
+    }
   }
 
   .letter {
@@ -373,15 +526,14 @@
 
     min-width: 0;
 
-    svg {
+    svg,
+    img {
       display: block;
 
       width: 100%;
       height: 100%;
     }
   }
-
-  /* Leave a space between FRONT and END */
 
   .wordStart {
     grid-column-start: 7;
@@ -390,6 +542,27 @@
 
   .stretch {
     display: none;
+  }
+
+  /* Scroll indicator */
+
+  .scrollIndicator {
+    position: relative;
+    inset: auto;
+
+    transform: none;
+
+    margin: 0 auto;
+
+    flex-shrink: 0;
+
+    font-size: 9px;
+    gap: 5px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
   }
 
   /* Bottom information */
@@ -419,6 +592,7 @@
     max-width: 48%;
 
     font-size: 8px;
+    text-align: right;
 
     overflow-wrap: anywhere;
 
@@ -427,163 +601,100 @@
     }
   }
 }
-.scrollIndicator {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
 
-  transform: translateX(-50%);
+/* ========================================
+   10. Small mobile screens
+======================================== */
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-
-  color: black;
-  text-decoration: none;
-
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  z-index: 5;
-
-  svg {
-    width: 22px;
-    height: 22px;
-
-    animation: scrollBounce 2s ease-in-out infinite;
-  }
-}
-
-@keyframes scrollBounce {
-  0%, 100% {
-    transform: translateY(0);
+@media (max-width: 380px) {
+  .hero {
+    padding: 8px;
   }
 
-  50% {
-    transform: translateY(6px);
-  }
-}
+  .heroFrame {
+    min-height: calc(100svh - 16px);
 
-@media (prefers-reduced-motion: reduce) {
-  .scrollIndicator svg {
-    animation: none;
-  }
-}
-.scrollIndicator {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
+    padding: 12px;
+    padding-bottom: 54px;
 
-  transform: translateX(-50%);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-
-  color: black;
-  text-decoration: none;
-
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  z-index: 5;
-
-  svg {
-    width: 22px;
-    height: 22px;
-
-    animation: scrollBounce 2s ease-in-out infinite;
-  }
-}
-
-@keyframes scrollBounce {
-  0%, 100% {
-    transform: translateY(0);
+    gap: 14px;
   }
 
-  50% {
-    transform: translateY(6px);
+  .heroFrame :global(.illustrated-menu) {
+    gap: 12px 8px;
+    padding: 8px 0;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .scrollIndicator svg {
-    animation: none;
+  .heroFrame :global(.illustrated-menu .menu-object) {
+    min-height: 80px;
+    gap: 5px;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-label) {
+    font-size: 11px;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-object svg) {
+    width: 46px;
+    height: 46px;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-object img) {
+    width: 55px;
+    height: 55px;
   }
 }
 
 /* ========================================
-   Mobile landscape hero
+   11. Mobile landscape
 ======================================== */
 
 @media (orientation: landscape) and (max-height: 600px) {
 
-  .hero {
-      width: 100%;
-      height: auto;
-      min-height: 100svh;
-      max-height: none;
-
-      padding: 12px;
-      box-sizing: border-box;
+  .heroFrame {
+    gap: 16px;
   }
 
-  .heroFrame {
-      position: relative;
+  .heroFrame :global(.illustrated-menu) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-      width: 100%;
-      height: auto;
-      min-height: calc(100svh - 24px);
-      max-height: none;
+    gap: 12px;
 
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
+    padding: 8px 0;
+  }
 
-      gap: 16px;
-      padding: 16px;
+  .heroFrame :global(.illustrated-menu .menu-object) {
+    min-height: 75px;
+    gap: 5px;
+  }
 
-      box-sizing: border-box;
+  .heroFrame :global(.illustrated-menu .menu-object svg) {
+    width: 42px;
+    height: 42px;
+  }
+
+  .heroFrame :global(.illustrated-menu .menu-object img) {
+    width: 48px;
+    height: 48px;
   }
 
   .wordmark {
-      position: relative;
-      inset: auto;
+    width: min(75%, 140svh);
 
-      width: min(75%, 140svh);
-      max-width: 100%;
-      height: auto;
+    max-width: 100%;
 
-      margin: 0 auto;
-      transform: none;
-      flex-shrink: 0;
+    margin: 0 auto;
 
-      svg {
-          display: block;
-          width: 100%;
-          height: auto;
-      }
+    padding-top: 8px;
   }
+}
 
-  .scrollIndicator {
-      position: relative;
-      inset: auto;
+/* ========================================
+   12. Reduced motion
+======================================== */
 
-      transform: none;
-      margin: 0 auto;
-
-      font-size: 9px;
-
-      svg {
-          width: 18px;
-          height: 18px;
-      }
+@media (prefers-reduced-motion: reduce) {
+  .scrollIndicator svg {
+    animation: none;
   }
 }
