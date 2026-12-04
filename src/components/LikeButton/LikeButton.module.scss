@@ -1,0 +1,110 @@
+
+.likeButton {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    rotate: -4deg;
+    color: var(--color-main, #ff0068);
+    cursor: pointer;
+    touch-action: manipulation;
+    pointer-events: auto;
+  
+    &:disabled {
+      cursor: wait;
+    }
+  
+    .heart {
+      width: 65%;
+      height: auto;
+      overflow: visible;
+  
+      path {
+        fill: transparent;
+        stroke: currentColor;
+        transition: fill 250ms ease;
+      }
+    }
+  }
+  
+  .likeCount {
+    margin-top: 5px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  
+  .message {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    pointer-events: none;
+  }
+  
+  .liked {
+    background-color: #ffd2ea;
+  
+    .heart {
+      animation: heartbeat 450ms ease;
+  
+      path {
+        fill: currentColor;
+      }
+    }
+  }
+  
+  @keyframes heartbeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+  
+    30% {
+      transform: scale(1.25);
+    }
+  
+    60% {
+      transform: scale(0.9);
+    }
+  
+    80% {
+      transform: scale(1.1);
+    }
+  }
+  
+  @media (hover: hover) and (pointer: fine) {
+    .likeButton:not(.liked):hover {
+      .heart path {
+        fill: #ffc0d8;
+      }
+    }
+  }
+  
+  @media (max-width: 600px),
+    (orientation: landscape) and (max-height: 600px) {
+    .likeButton {
+      position: relative;
+      inset: auto;
+      rotate: none;
+    }
+  
+    .likeCount {
+      font-size: 8px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .liked .heart {
+      animation: none;
+    }
+  
+    .heart path {
+      transition: none;
+    }
+  }
+  

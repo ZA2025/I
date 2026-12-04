@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import LikeButton from "@/components/LikeButton/LikeButton";
 
 type MenuIconKind = "profile" | "archive" | "contact" | "lamp" | "barcode";
 
@@ -52,6 +53,7 @@ function MenuIcon({ kind }: { kind: MenuIconKind }) {
           width={100}
           height={100}
           alt="barcode"
+          loading="eager"
       />  
     );
   }
@@ -276,6 +278,8 @@ export default function Nav() {
         ))}
 
         {lampButton()}
+        
+        <LikeButton />
       </nav>
 
       {mounted &&

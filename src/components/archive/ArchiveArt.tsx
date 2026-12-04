@@ -32,7 +32,7 @@ function TescoArt() {
       aria-hidden="true"
     >
       <rect width="280" height="196" fill="#dbe9fa" />
-
+      
       <circle
         cx="140"
         cy="98"
